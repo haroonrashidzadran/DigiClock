@@ -1,0 +1,65 @@
+import { useState, useEffect } from 'react'
+import './App.css'
+
+function App() {
+  const [time, setTime] = useState(new Date())
+  const [format24, setFormat24] = useState(true)
+
+  useEffect(() => {
+    const timer = setInterval(() => setTime(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const formatTime = (date) => {
+    const hours = format24 ? date.getHours() : date.getHours() % 12 || 12
+    const minutes = date.getMinutes().toString().padStart(2, '0')
+    const seconds = date.getSeconds().toString().padStart(2, '0')
+    const ampm = format24 ? '' : ` ${date.getHours() >= 12 ? 'PM' : 'AM'}`
+    
+    return {
+      hours: hours.toString().padStart(2, '0'),
+      minutes,
+      seconds,
+      ampm
+    }
+  }
+
+  const formatDate = (date) => {
+    return date.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    })
+  }
+
+  const { hours, minutes, seconds, ampm } = formatTime(time)
+
+  return (
+    <div className="clock-container">
+      <div className="clock">
+        <div className="time-display">
+          <span className="time-segment">{hours}</span>
+          <span className="separator">:</span>
+          <span className="time-segment">{minutes}</span>
+          <span className="separator">:</span>
+          <span className="time-segment">{seconds}</span>
+          {!format24 && <span className="ampm">{ampm}</span>}
+        </div>
+        
+        <div className="date-display">
+          {formatDate(time)}
+        </div>
+        
+        <button 
+          className="format-toggle"
+          onClick={() => setFormat24(!format24)}
+        >
+          {format24 ? '12H' : '24H'}
+        </button>
+      </div>
+    </div>
+  )
+}
+
+export default App
