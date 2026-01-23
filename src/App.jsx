@@ -4,6 +4,7 @@ import './App.css'
 function App() {
   const [time, setTime] = useState(new Date())
   const [format24, setFormat24] = useState(true)
+  const [showMilliseconds, setShowMilliseconds] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -14,12 +15,14 @@ function App() {
     const hours = format24 ? date.getHours() : date.getHours() % 12 || 12
     const minutes = date.getMinutes().toString().padStart(2, '0')
     const seconds = date.getSeconds().toString().padStart(2, '0')
+    const milliseconds = date.getMilliseconds().toString().padStart(3, '0')
     const ampm = format24 ? '' : ` ${date.getHours() >= 12 ? 'PM' : 'AM'}`
     
     return {
       hours: hours.toString().padStart(2, '0'),
       minutes,
       seconds,
+      milliseconds,
       ampm
     }
   }
@@ -37,7 +40,7 @@ function App() {
     return Intl.DateTimeFormat().resolvedOptions().timeZone
   }
 
-  const { hours, minutes, seconds, ampm } = formatTime(time)
+  const { hours, minutes, seconds, milliseconds, ampm } = formatTime(time)
 
   return (
     <div className="clock-container">
@@ -48,6 +51,12 @@ function App() {
           <span className="time-segment">{minutes}</span>
           <span className="separator">:</span>
           <span className="time-segment">{seconds}</span>
+          {showMilliseconds && (
+            <>
+              <span className="separator">.</span>
+              <span className="time-segment milliseconds">{milliseconds}</span>
+            </>
+          )}
           {!format24 && <span className="ampm">{ampm}</span>}
         </div>
         
