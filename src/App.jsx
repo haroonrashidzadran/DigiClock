@@ -13,6 +13,16 @@ function App() {
     return () => clearInterval(timer)
   }, [])
 
+  useEffect(() => {
+    const handleKeyPress = (e) => {
+      if (e.key === 't') setIsDarkTheme(!isDarkTheme)
+      if (e.key === 'f') setFormat24(!format24)
+      if (e.key === 'm') setShowMilliseconds(!showMilliseconds)
+    }
+    window.addEventListener('keydown', handleKeyPress)
+    return () => window.removeEventListener('keydown', handleKeyPress)
+  }, [isDarkTheme, format24, showMilliseconds])
+
   const formatTime = (date) => {
     const hours = format24 ? date.getHours() : date.getHours() % 12 || 12
     const minutes = date.getMinutes().toString().padStart(2, '0')
