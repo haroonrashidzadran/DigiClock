@@ -114,7 +114,7 @@ function App() {
         </div>
         
         <div className="version-info">
-          v1.0.0
+          v1.0.0 | Press T(theme), F(format), M(milliseconds)
         </div>
       </div>
     </div>
