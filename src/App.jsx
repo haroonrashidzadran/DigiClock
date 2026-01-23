@@ -6,6 +6,7 @@ function App() {
   const [format24, setFormat24] = useState(true)
   const [showMilliseconds, setShowMilliseconds] = useState(false)
   const [isDarkTheme, setIsDarkTheme] = useState(true)
+  const [isFullscreen, setIsFullscreen] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -89,6 +90,13 @@ function App() {
           onClick={() => setIsDarkTheme(!isDarkTheme)}
         >
           {isDarkTheme ? '☀️' : '🌙'}
+        </button>
+        
+        <button 
+          className="format-toggle fullscreen-toggle"
+          onClick={() => setIsFullscreen(!isFullscreen)}
+        >
+          {isFullscreen ? '⛶️' : '⛶️'}
         </button>
       </div>
     </div>
