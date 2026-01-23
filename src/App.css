@@ -217,7 +217,12 @@ body {
   }
   
   .format-toggle {
-    padding: 10px 20px;
-    font-size: 0.8rem;
+    padding: 10px 16px;
+    font-size: 0.75rem;
+    margin: 2px;
+  }
+  
+  .button-container {
+    gap: 4px;
   }
 }
