@@ -5,6 +5,7 @@ function App() {
   const [time, setTime] = useState(new Date())
   const [format24, setFormat24] = useState(true)
   const [showMilliseconds, setShowMilliseconds] = useState(false)
+  const [isDarkTheme, setIsDarkTheme] = useState(true)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -43,7 +44,7 @@ function App() {
   const { hours, minutes, seconds, milliseconds, ampm } = formatTime(time)
 
   return (
-    <div className="clock-container">
+    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'}`}>
       <div className="clock">
         <div className="time-display">
           <span className="time-segment">{hours}</span>
@@ -80,6 +81,13 @@ function App() {
           onClick={() => setShowMilliseconds(!showMilliseconds)}
         >
           {showMilliseconds ? 'Hide MS' : 'Show MS'}
+        </button>
+        
+        <button 
+          className="format-toggle theme-toggle"
+          onClick={() => setIsDarkTheme(!isDarkTheme)}
+        >
+          {isDarkTheme ? '☀️' : '🌙'}
         </button>
       </div>
     </div>
