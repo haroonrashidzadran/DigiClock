@@ -100,6 +100,10 @@ function App() {
             {isFullscreen ? '⛶️' : '⛶️'}
           </button>
         </div>
+        
+        <div className="version-info">
+          v1.0.0
+        </div>
       </div>
     </div>
   )
