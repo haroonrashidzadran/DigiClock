@@ -13,6 +13,40 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background 0.3s ease;
+}
+
+.clock-container.light body {
+  background: #f8fafc;
+}
+
+.clock-container.light .clock {
+  background: #ffffff;
+  border-color: #e2e8f0;
+}
+
+.clock-container.light .time-segment {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
+}
+
+.clock-container.light .separator {
+  color: #475569;
+}
+
+.clock-container.light .date-display {
+  color: #475569;
+}
+
+.clock-container.light .timezone-display {
+  color: #64748b;
+}
+
+.clock-container.light .format-toggle {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #1e293b;
 }
 
 .clock-container {
