@@ -195,6 +195,11 @@ body {
   transform: translateY(0);
 }
 
+.format-toggle:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
 @media (max-width: 768px) {
   .clock {
     padding: 32px 40px;
