@@ -14,6 +14,7 @@ function App() {
   const [showStopwatch, setShowStopwatch] = useState(false)
   const [stopwatchTime, setStopwatchTime] = useState(0)
   const [isStopwatchRunning, setIsStopwatchRunning] = useState(false)
+  const [accentColor, setAccentColor] = useState('blue')
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -70,7 +71,7 @@ function App() {
   const { hours, minutes, seconds, milliseconds, ampm } = formatTime(time)
 
   return (
-    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''}`}>
+    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''} accent-${accentColor}`}>
       <div className="clock">
         <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
@@ -143,6 +144,13 @@ function App() {
             onClick={() => setShowStopwatch(!showStopwatch)}
           >
             {showStopwatch ? 'Clock' : 'Timer'}
+          </button>
+          
+          <button 
+            className="format-toggle color-toggle"
+            onClick={() => setAccentColor(accentColor === 'blue' ? 'green' : accentColor === 'green' ? 'red' : 'blue')}
+          >
+            🎨
           </button>
         </div>
         
