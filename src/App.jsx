@@ -46,6 +46,7 @@ function App() {
   return (
     <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'}`}>
       <div className="clock">
+        <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
           <span className="time-segment">{hours}</span>
           <span className="separator">:</span>
