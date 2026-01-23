@@ -59,6 +59,14 @@ body {
   justify-content: center;
   min-height: 100vh;
   padding: 20px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.5s ease;
+}
+
+.clock-container.loaded {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .clock {
