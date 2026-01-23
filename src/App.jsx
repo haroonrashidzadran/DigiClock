@@ -33,6 +33,10 @@ function App() {
     })
   }
 
+  const getTimezone = () => {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone
+  }
+
   const { hours, minutes, seconds, ampm } = formatTime(time)
 
   return (
@@ -49,6 +53,10 @@ function App() {
         
         <div className="date-display">
           {formatDate(time)}
+        </div>
+        
+        <div className="timezone-display">
+          {getTimezone()}
         </div>
         
         <button 
