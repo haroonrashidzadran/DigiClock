@@ -165,7 +165,14 @@ body {
   cursor: pointer;
   transition: all 0.2s ease;
   letter-spacing: 0.025em;
-  margin: 0 8px;
+  margin: 0 4px;
+}
+
+.button-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
 }
 
 .milliseconds {

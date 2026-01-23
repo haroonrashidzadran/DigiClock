@@ -71,33 +71,35 @@ function App() {
           {getTimezone()}
         </div>
         
-        <button 
-          className="format-toggle"
-          onClick={() => setFormat24(!format24)}
-        >
-          {format24 ? '12H' : '24H'}
-        </button>
-        
-        <button 
-          className="format-toggle ms-toggle"
-          onClick={() => setShowMilliseconds(!showMilliseconds)}
-        >
-          {showMilliseconds ? 'Hide MS' : 'Show MS'}
-        </button>
-        
-        <button 
-          className="format-toggle theme-toggle"
-          onClick={() => setIsDarkTheme(!isDarkTheme)}
-        >
-          {isDarkTheme ? '☀️' : '🌙'}
-        </button>
-        
-        <button 
-          className="format-toggle fullscreen-toggle"
-          onClick={() => setIsFullscreen(!isFullscreen)}
-        >
-          {isFullscreen ? '⛶️' : '⛶️'}
-        </button>
+        <div className="button-container">
+          <button 
+            className="format-toggle"
+            onClick={() => setFormat24(!format24)}
+          >
+            {format24 ? '12H' : '24H'}
+          </button>
+          
+          <button 
+            className="format-toggle ms-toggle"
+            onClick={() => setShowMilliseconds(!showMilliseconds)}
+          >
+            {showMilliseconds ? 'Hide MS' : 'Show MS'}
+          </button>
+          
+          <button 
+            className="format-toggle theme-toggle"
+            onClick={() => setIsDarkTheme(!isDarkTheme)}
+          >
+            {isDarkTheme ? '☀️' : '🌙'}
+          </button>
+          
+          <button 
+            className="format-toggle fullscreen-toggle"
+            onClick={() => setIsFullscreen(!isFullscreen)}
+          >
+            {isFullscreen ? '⛶️' : '⛶️'}
+          </button>
+        </div>
       </div>
     </div>
   )
