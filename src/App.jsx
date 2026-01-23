@@ -9,6 +9,8 @@ function App() {
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
   const [soundEnabled, setSoundEnabled] = useState(false)
+  const [alarmTime, setAlarmTime] = useState('')
+  const [alarmEnabled, setAlarmEnabled] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -83,6 +85,12 @@ function App() {
         <div className="timezone-display">
           {getTimezone()}
         </div>
+        
+        {alarmEnabled && (
+          <div className="alarm-display">
+            ⏰ Alarm: {alarmTime}
+          </div>
+        )}
         
         <div className="button-container">
           <button 
