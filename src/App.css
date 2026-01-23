@@ -99,6 +99,15 @@ body {
   transition: all 0.2s ease;
 }
 
+.time-segment.seconds {
+  animation: pulse 1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+
 .time-segment:hover {
   background: #1e293b;
   border-color: #64748b;

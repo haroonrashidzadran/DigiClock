@@ -52,7 +52,7 @@ function App() {
           <span className="separator">:</span>
           <span className="time-segment">{minutes}</span>
           <span className="separator">:</span>
-          <span className="time-segment">{seconds}</span>
+          <span className="time-segment seconds">{seconds}</span>
           {showMilliseconds && (
             <>
               <span className="separator">.</span>
