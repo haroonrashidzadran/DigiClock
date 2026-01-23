@@ -8,6 +8,7 @@ function App() {
   const [isDarkTheme, setIsDarkTheme] = useState(true)
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [isLoaded, setIsLoaded] = useState(false)
+  const [soundEnabled, setSoundEnabled] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -110,6 +111,13 @@ function App() {
             onClick={() => setIsFullscreen(!isFullscreen)}
           >
             {isFullscreen ? '⛶️' : '⛶️'}
+          </button>
+          
+          <button 
+            className="format-toggle sound-toggle"
+            onClick={() => setSoundEnabled(!soundEnabled)}
+          >
+            {soundEnabled ? '🔊' : '🔇'}
           </button>
         </div>
         
