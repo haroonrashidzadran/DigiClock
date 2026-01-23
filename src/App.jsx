@@ -7,9 +7,11 @@ function App() {
   const [showMilliseconds, setShowMilliseconds] = useState(false)
   const [isDarkTheme, setIsDarkTheme] = useState(true)
   const [isFullscreen, setIsFullscreen] = useState(false)
+  const [isLoaded, setIsLoaded] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
+    setTimeout(() => setIsLoaded(true), 500)
     return () => clearInterval(timer)
   }, [])
 
@@ -55,7 +57,7 @@ function App() {
   const { hours, minutes, seconds, milliseconds, ampm } = formatTime(time)
 
   return (
-    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'}`}>
+    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''}`}>
       <div className="clock">
         <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
