@@ -74,6 +74,13 @@ function App() {
         >
           {format24 ? '12H' : '24H'}
         </button>
+        
+        <button 
+          className="format-toggle ms-toggle"
+          onClick={() => setShowMilliseconds(!showMilliseconds)}
+        >
+          {showMilliseconds ? 'Hide MS' : 'Show MS'}
+        </button>
       </div>
     </div>
   )
