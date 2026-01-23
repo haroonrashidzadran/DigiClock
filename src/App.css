@@ -49,6 +49,10 @@ body {
   color: #1e293b;
 }
 
+.clock-container.light .clock-title {
+  color: #1e293b;
+}
+
 .clock-container {
   display: flex;
   align-items: center;
