@@ -53,6 +53,26 @@ body {
   color: #1e293b;
 }
 
+.clock-container.accent-green .separator {
+  color: #10b981;
+}
+
+.clock-container.accent-red .separator {
+  color: #ef4444;
+}
+
+.clock-container.accent-blue .separator {
+  color: #64748b;
+}
+
+.clock-container.accent-green .alarm-display {
+  color: #10b981;
+}
+
+.clock-container.accent-red .alarm-display {
+  color: #ef4444;
+}
+
 .clock-container {
   display: flex;
   align-items: center;
