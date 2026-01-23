@@ -17,20 +17,22 @@ function App() {
   const [accentColor, setAccentColor] = useState('blue')
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), 1000)
+    const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
     setTimeout(() => setIsLoaded(true), 500)
     return () => clearInterval(timer)
-  }, [])
+  }, [showMilliseconds])
 
   useEffect(() => {
     const handleKeyPress = (e) => {
       if (e.key === 't') setIsDarkTheme(!isDarkTheme)
       if (e.key === 'f') setFormat24(!format24)
       if (e.key === 'm') setShowMilliseconds(!showMilliseconds)
+      if (e.key === 's') setSoundEnabled(!soundEnabled)
+      if (e.key === 'c') setAccentColor(accentColor === 'blue' ? 'green' : accentColor === 'green' ? 'red' : 'blue')
     }
     window.addEventListener('keydown', handleKeyPress)
     return () => window.removeEventListener('keydown', handleKeyPress)
-  }, [isDarkTheme, format24, showMilliseconds])
+  }, [isDarkTheme, format24, showMilliseconds, soundEnabled, accentColor])
 
   const formatTime = (date) => {
     const hours = format24 ? date.getHours() : date.getHours() % 12 || 12
@@ -155,7 +157,7 @@ function App() {
         </div>
         
         <div className="version-info">
-          v1.0.0 | Press T(theme), F(format), M(milliseconds)
+          v1.2.0 | Keys: T(theme), F(format), M(ms), S(sound), C(color)
         </div>
       </div>
     </div>
