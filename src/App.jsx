@@ -21,6 +21,7 @@ function App() {
   const [isOnline, setIsOnline] = useState(true)
   const [memoryUsage, setMemoryUsage] = useState(68)
   const [uptime, setUptime] = useState(0)
+  const [clickCount, setClickCount] = useState(0)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -83,7 +84,7 @@ function App() {
 
   return (
     <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''} accent-${accentColor}`}>
-      <div className="clock">
+      <div className="clock" onClick={() => setClickCount(clickCount + 1)}>
         <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
           <span className="time-segment">{hours}</span>
@@ -182,7 +183,7 @@ function App() {
         </div>
         
         <div className="version-info">
-          v1.2.0 | Keys: T(theme), F(format), M(ms), S(sound), C(color)
+          v1.2.0 | Keys: T(theme), F(format), M(ms), S(sound), C(color) | Clicks: {clickCount}
         </div>
       </div>
     </div>
