@@ -14,6 +14,29 @@ body {
   align-items: center;
   justify-content: center;
   transition: background 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+body::after {
+  content: '01010101010101010101010101010101010101010101';
+  position: fixed;
+  top: -100px;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(34, 197, 94, 0.1);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  line-height: 20px;
+  animation: digitalRain 10s linear infinite;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes digitalRain {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
 }
 
 .clock-container.light body {
