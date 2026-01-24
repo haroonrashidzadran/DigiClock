@@ -102,6 +102,10 @@ function App() {
           {!format24 && <span className="ampm">{ampm}</span>}
         </div>
         
+        <div className="progress-bar">
+          <div className="progress-fill" style={{width: `${(parseInt(seconds) / 60) * 100}%`}}></div>
+        </div>
+        
         <div className="date-display">
           {formatDate(time)}
         </div>
