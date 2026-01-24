@@ -112,6 +112,26 @@ body::after {
   transform: translateY(0);
 }
 
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #1e293b;
+  border: 1px solid #3b82f6;
+  color: #f8fafc;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  animation: slideIn 0.3s ease;
+  z-index: 1000;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(100%); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
 .clock {
   background: #1e293b;
   border: 1px solid #334155;

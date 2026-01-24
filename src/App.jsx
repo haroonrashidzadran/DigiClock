@@ -23,15 +23,20 @@ function App() {
   const [uptime, setUptime] = useState(0)
   const [clickCount, setClickCount] = useState(0)
   const [quote, setQuote] = useState('Time is precious')
+  const [notification, setNotification] = useState('')
 
   useEffect(() => {
     const timer = setInterval(() => {
       setTime(new Date())
       setUptime(prev => prev + 1)
+      if (uptime % 30 === 0 && uptime > 0) {
+        setNotification('30 seconds passed!')
+        setTimeout(() => setNotification(''), 3000)
+      }
     }, showMilliseconds ? 10 : 1000)
     setTimeout(() => setIsLoaded(true), 500)
     return () => clearInterval(timer)
-  }, [showMilliseconds])
+  }, [showMilliseconds, uptime])
 
   useEffect(() => {
     const handleKeyPress = (e) => {
@@ -85,6 +90,11 @@ function App() {
 
   return (
     <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''} accent-${accentColor}`}>
+      {notification && (
+        <div className="notification">
+          🔔 {notification}
+        </div>
+      )}
       <div className="clock" onClick={() => setClickCount(clickCount + 1)}>
         <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
