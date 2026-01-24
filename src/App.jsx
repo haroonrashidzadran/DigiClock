@@ -22,6 +22,7 @@ function App() {
   const [memoryUsage, setMemoryUsage] = useState(68)
   const [uptime, setUptime] = useState(0)
   const [clickCount, setClickCount] = useState(0)
+  const [quote, setQuote] = useState('Time is precious')
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -123,6 +124,10 @@ function App() {
         
         <div className="uptime-display">
           ⏱️ Uptime: {Math.floor(uptime / 60)}m {uptime % 60}s
+        </div>
+        
+        <div className="quote-display">
+          “{quote}”
         </div>
         
         {alarmEnabled && (

@@ -233,8 +233,21 @@ body {
   font-size: 0.75rem;
   color: #06b6d4;
   font-weight: 400;
+  margin-bottom: 8px;
+  letter-spacing: 0.025em;
+}
+
+.quote-display {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.8rem;
+  color: #f59e0b;
+  font-weight: 400;
+  font-style: italic;
   margin-bottom: 16px;
   letter-spacing: 0.025em;
+  max-width: 300px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .format-toggle {
