@@ -19,6 +19,7 @@ function App() {
   const [weatherIcon, setWeatherIcon] = useState('☁️')
   const [cpuUsage, setCpuUsage] = useState(45)
   const [isOnline, setIsOnline] = useState(true)
+  const [memoryUsage, setMemoryUsage] = useState(68)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
@@ -112,7 +113,7 @@ function App() {
         </div>
         
         <div className="system-info">
-          💻 CPU: {cpuUsage}% | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
+          💻 CPU: {cpuUsage}% | 💾 RAM: {memoryUsage}% | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
         </div>
         
         {alarmEnabled && (
