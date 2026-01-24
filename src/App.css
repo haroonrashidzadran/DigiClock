@@ -100,6 +100,12 @@ body {
     0 10px 10px -5px rgba(0, 0, 0, 0.04);
   position: relative;
   transition: all 0.3s ease;
+  animation: borderPulse 4s ease-in-out infinite;
+}
+
+@keyframes borderPulse {
+  0%, 100% { border-color: #334155; }
+  50% { border-color: #475569; }
 }
 
 .clock-title {
