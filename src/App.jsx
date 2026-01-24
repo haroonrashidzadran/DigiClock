@@ -16,6 +16,7 @@ function App() {
   const [isStopwatchRunning, setIsStopwatchRunning] = useState(false)
   const [accentColor, setAccentColor] = useState('blue')
   const [batteryLevel, setBatteryLevel] = useState(100)
+  const [weatherIcon, setWeatherIcon] = useState('☁️')
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
@@ -102,6 +103,10 @@ function App() {
         
         <div className="battery-display">
           🔋 {batteryLevel}%
+        </div>
+        
+        <div className="weather-display">
+          {weatherIcon} 22°C
         </div>
         
         {alarmEnabled && (
