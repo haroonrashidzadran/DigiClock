@@ -17,6 +17,7 @@ function App() {
   const [accentColor, setAccentColor] = useState('blue')
   const [batteryLevel, setBatteryLevel] = useState(100)
   const [weatherIcon, setWeatherIcon] = useState('☁️')
+  const [cpuUsage, setCpuUsage] = useState(45)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
@@ -107,6 +108,10 @@ function App() {
         
         <div className="weather-display">
           {weatherIcon} 22°C
+        </div>
+        
+        <div className="system-info">
+          💻 CPU: {cpuUsage}%
         </div>
         
         {alarmEnabled && (

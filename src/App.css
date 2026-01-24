@@ -215,6 +215,15 @@ body {
   font-size: 0.75rem;
   color: #3b82f6;
   font-weight: 400;
+  margin-bottom: 8px;
+  letter-spacing: 0.025em;
+}
+
+.system-info {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: #8b5cf6;
+  font-weight: 400;
   margin-bottom: 16px;
   letter-spacing: 0.025em;
 }
