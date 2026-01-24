@@ -20,9 +20,13 @@ function App() {
   const [cpuUsage, setCpuUsage] = useState(45)
   const [isOnline, setIsOnline] = useState(true)
   const [memoryUsage, setMemoryUsage] = useState(68)
+  const [uptime, setUptime] = useState(0)
 
   useEffect(() => {
-    const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
+    const timer = setInterval(() => {
+      setTime(new Date())
+      setUptime(prev => prev + 1)
+    }, showMilliseconds ? 10 : 1000)
     setTimeout(() => setIsLoaded(true), 500)
     return () => clearInterval(timer)
   }, [showMilliseconds])
@@ -114,6 +118,10 @@ function App() {
         
         <div className="system-info">
           💻 CPU: {cpuUsage}% | 💾 RAM: {memoryUsage}% | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
+        </div>
+        
+        <div className="uptime-display">
+          ⏱️ Uptime: {Math.floor(uptime / 60)}m {uptime % 60}s
         </div>
         
         {alarmEnabled && (
