@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400;500&family=Inter:wght@300;400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@200;300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -164,15 +164,18 @@ body::after {
 
 .clock-title {
   font-family: 'Inter', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 600;
-  background: linear-gradient(45deg, #f8fafc, #cbd5e1, #94a3b8);
+  font-size: 2rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #f8fafc, #e2e8f0, #cbd5e1, #94a3b8);
+  background-size: 300% 300%;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  margin-bottom: 32px;
-  letter-spacing: 0.05em;
-  animation: gradientShift 3s ease-in-out infinite;
+  margin-bottom: 40px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  animation: gradientShift 4s ease-in-out infinite;
+  text-shadow: 0 0 20px rgba(248, 250, 252, 0.3);
 }
 
 @keyframes gradientShift {
@@ -206,15 +209,17 @@ body::after {
 
 .time-segment {
   font-family: 'JetBrains Mono', monospace;
-  font-size: 4rem;
-  font-weight: 300;
+  font-size: 4.5rem;
+  font-weight: 400;
   color: #f8fafc;
-  min-width: 120px;
-  background: #0f172a;
-  border: 1px solid #475569;
-  border-radius: 16px;
-  padding: 20px 16px;
-  transition: all 0.2s ease;
+  min-width: 130px;
+  background: linear-gradient(145deg, #0f172a, #1e293b);
+  border: 2px solid #475569;
+  border-radius: 20px;
+  padding: 24px 20px;
+  transition: all 0.3s ease;
+  text-shadow: 0 2px 10px rgba(248, 250, 252, 0.2);
+  letter-spacing: 0.05em;
 }
 
 .time-segment.seconds {
@@ -255,11 +260,12 @@ body::after {
 
 .date-display {
   font-family: 'Inter', sans-serif;
-  font-size: 1.25rem;
-  color: #cbd5e1;
-  font-weight: 400;
-  margin-bottom: 16px;
-  letter-spacing: 0.025em;
+  font-size: 1.5rem;
+  color: #e2e8f0;
+  font-weight: 500;
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .timezone-display {
