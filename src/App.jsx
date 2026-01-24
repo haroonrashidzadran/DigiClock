@@ -18,6 +18,7 @@ function App() {
   const [batteryLevel, setBatteryLevel] = useState(100)
   const [weatherIcon, setWeatherIcon] = useState('☁️')
   const [cpuUsage, setCpuUsage] = useState(45)
+  const [isOnline, setIsOnline] = useState(true)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
@@ -111,7 +112,7 @@ function App() {
         </div>
         
         <div className="system-info">
-          💻 CPU: {cpuUsage}%
+          💻 CPU: {cpuUsage}% | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
         </div>
         
         {alarmEnabled && (
