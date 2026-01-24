@@ -25,6 +25,7 @@ function App() {
   const [quote, setQuote] = useState('Time is precious')
   const [notification, setNotification] = useState('')
   const [isScreenSaver, setIsScreenSaver] = useState(false)
+  const [fps, setFps] = useState(60)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -138,7 +139,7 @@ function App() {
         </div>
         
         <div className="system-info">
-          💻 CPU: {cpuUsage}% | 💾 RAM: {memoryUsage}% | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
+          💻 CPU: {cpuUsage}% | 💾 RAM: {memoryUsage}% | 🎥 FPS: {fps} | {isOnline ? '🟢' : '🔴'} {isOnline ? 'Online' : 'Offline'}
         </div>
         
         <div className="uptime-display">
