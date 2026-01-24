@@ -34,6 +34,10 @@ function App() {
         setNotification('30 seconds passed!')
         setTimeout(() => setNotification(''), 3000)
       }
+      // Auto theme switch every 2 minutes
+      if (uptime % 120 === 0 && uptime > 0) {
+        setIsDarkTheme(prev => !prev)
+      }
     }, showMilliseconds ? 10 : 1000)
     setTimeout(() => setIsLoaded(true), 500)
     return () => clearInterval(timer)
