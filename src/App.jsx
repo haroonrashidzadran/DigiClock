@@ -24,6 +24,7 @@ function App() {
   const [clickCount, setClickCount] = useState(0)
   const [quote, setQuote] = useState('Time is precious')
   const [notification, setNotification] = useState('')
+  const [isScreenSaver, setIsScreenSaver] = useState(false)
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -89,7 +90,7 @@ function App() {
   const { hours, minutes, seconds, milliseconds, ampm } = formatTime(time)
 
   return (
-    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''} accent-${accentColor}`}>
+    <div className={`clock-container ${isDarkTheme ? 'dark' : 'light'} ${isLoaded ? 'loaded' : ''} ${isScreenSaver ? 'screensaver' : ''} accent-${accentColor}`}>
       {notification && (
         <div className="notification">
           🔔 {notification}
