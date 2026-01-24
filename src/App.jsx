@@ -101,7 +101,17 @@ function App() {
           🔔 {notification}
         </div>
       )}
-      <div className="clock" onClick={() => setClickCount(clickCount + 1)}>
+      <div className="clock" onClick={() => {
+        setClickCount(clickCount + 1)
+        if (clickCount === 9) {
+          setQuote('🎉 You found the easter egg! 🎉')
+          setIsScreenSaver(true)
+          setTimeout(() => {
+            setIsScreenSaver(false)
+            setQuote('Time is precious')
+          }, 5000)
+        }
+      }}>
         <h1 className="clock-title">DigiClock</h1>
         <div className="time-display">
           <span className="time-segment">{hours}</span>
