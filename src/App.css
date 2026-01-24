@@ -201,6 +201,15 @@ body {
   letter-spacing: 0.025em;
 }
 
+.battery-display {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.75rem;
+  color: #10b981;
+  font-weight: 400;
+  margin-bottom: 16px;
+  letter-spacing: 0.025em;
+}
+
 .format-toggle {
   background: #0f172a;
   border: 1px solid #475569;

@@ -15,6 +15,7 @@ function App() {
   const [stopwatchTime, setStopwatchTime] = useState(0)
   const [isStopwatchRunning, setIsStopwatchRunning] = useState(false)
   const [accentColor, setAccentColor] = useState('blue')
+  const [batteryLevel, setBatteryLevel] = useState(100)
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), showMilliseconds ? 10 : 1000)
@@ -97,6 +98,10 @@ function App() {
         
         <div className="timezone-display">
           {getTimezone()}
+        </div>
+        
+        <div className="battery-display">
+          🔋 {batteryLevel}%
         </div>
         
         {alarmEnabled && (
